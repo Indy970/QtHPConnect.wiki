@@ -1,4 +1,6 @@
-Welcome to the QtHPConnect wiki!
+# Welcome to the QtHPConnect wiki!
+
+***
 
 QtHPConnect is a linux interface to the HP Prime G2 calculator.
 
