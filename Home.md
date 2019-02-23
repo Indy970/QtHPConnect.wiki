@@ -26,6 +26,7 @@ Message format:
 
 File read
 Start  cmd ?? Length        crc     ??   ??
+
 00     F7  01 00 00 00 00   00 00   00   00 00
 
 Subsequent chunks
