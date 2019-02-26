@@ -35,6 +35,96 @@ Subsequent chunks
 Chunk Number   data
       01       ....
 
+`
+{| class="wikitable"
+|  valign="top" | <strong>Byte</strong>
+|  valign="top" | <strong>0</strong>
+|  valign="top" | <strong>1</strong>
+|  valign="top" | <strong>2</strong>
+|  valign="top" | <strong>3</strong>
+|  valign="top" | <strong>4</strong>
+|  valign="top" | <strong>5</strong>
+|  valign="top" | <strong>6</strong>
+|  valign="top" | <strong>7</strong>
+|  valign="top" | <strong>8</strong>
+|  valign="top" | <strong>9</strong>
+|  valign="top" | <strong>10</strong>
+|  valign="top" | <strong>11</strong>
+|  valign="top" | <strong>12</strong>
+|  valign="top" | <strong>13</strong>
+|  valign="top" | <strong>14</strong>
+|  valign="top" | <strong>15</strong>
+|  valign="top" | <strong>16</strong>
+|  valign="top" | <strong>17</strong>
+|  valign="top" | <strong>18</strong>
+|  valign="top" | <strong>19</strong>
+|  valign="top" | <strong>20</strong>
+|- 
+|  valign="top" | <em>Example</em>
+|  valign="top" | <em>0C</em>
+|  valign="top" | <em>00</em>
+|  valign="top" | <em>00</em>
+|  valign="top" | <em>00</em>
+|  valign="top" | <em>00</em>
+|  valign="top" | <em>00</em>
+|  valign="top" | <em>00</em>
+|  valign="top" | <em>00</em>
+|  valign="top" | <em>00</em>
+|  valign="top" | <em>00</em>
+|  valign="top" | <em>00</em>
+|  valign="top" | <em>00</em>
+|  valign="top" | <em>00</em>
+|  valign="top" | <em>00</em>
+|  valign="top" | <em>00</em>
+|  valign="top" | <em>00</em>
+|  valign="top" | <em>08</em>
+|  valign="top" | <em>00</em>
+|  valign="top" | <em>00</em>
+|  valign="top" | <em>00</em>
+|  valign="top" | <em>…</em>
+|- 
+|  valign="top" | <em>Description</em>
+|  valign="top" | Type
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | Name flag
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  colspan="4" valign="top" | Size
+|  valign="top" | Data
+|- 
+|  valign="top" | <em>Additional</em>
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | Unnamed
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  valign="top" | 
+|  colspan="2" valign="top" | 64K current fw limit
+|  colspan="2" valign="top" | 
+|  valign="top" | 
+|}
+'
 ### Recv Info
 
 Start | CMD | Items |  ??    |    | Name (UTF-16) | App Version | OS Number (UTF-8) | Serial Number (UTF-8)
