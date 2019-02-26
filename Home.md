@@ -24,16 +24,15 @@ This is being reverse engineered. At the moment the focus us on reading from the
 
 Message format:
 
-File read
-Start  cmd ?? Length        crc     ??   ??
+File read:
+Start  cmd ?? Length        CRC     ??   ??
 
 00     F7  01 00 00 00 00   00 00   00   00 00
 
 Subsequent chunks
 
-Chunk  data
-
-01 ....
+Chunk Number   data
+      01       ....
 
 Recv Screen
 
@@ -47,6 +46,19 @@ Recs Ready
 * File name in ASCII - byte 1-len
 * Program in ASCII byte len - end
 
+### Applications
+
 ### List
 
 ### Matrix
+
+### Notes
+
+### Real Vars
+
+### Complex Vars
+
+### HP Settings
+
+### CAS Settings
+
