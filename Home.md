@@ -37,9 +37,9 @@ Chunk Number   data
 
 ### Recv Info
 
-Start | CMD |  ?? | Length       | Name     |        | OS Number    |  Serial Number
+Start | CMD | Items |  ??    |    | Name (UTF-16) | App Version | OS Number (UTF-8) | Serial Number (UTF-8)
 
-00    | FA  | 01  | 00 00 00 00  | 16 Bytes |   ??   | xx Bytes     |  xx Bytes
+00    | FA  | 01  | 00 00 00 | 6c |64 Bytes       | 12 bytes ?? | 16 Bytes          |  16 Bytes
 
 ### Recv Screen
 
