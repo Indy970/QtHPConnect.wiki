@@ -24,23 +24,32 @@ This is being reverse engineered. At the moment the focus us on reading from the
 
 Message format:
 
-File read:
-Start  cmd ?? Length        CRC     ??   ??
+### File read:
 
-00     F7  01 00 00 00 00   00 00   00   00 00
+Start |  CMD | ?? |    Length   |   CRC  |   ?? |   ??
+
+00    |  F7  | 01 | 00 00 00 00 |  00 00 |  00  | 00 00
 
 Subsequent chunks
 
 Chunk Number   data
       01       ....
 
-Recv Screen
+### Recv Info
 
+Start | CMD |  ?? | Length       | Name     |        | OS Number    |  Serial Number
 
-Recs Ready
+00    | FA  | 01  | 00 00 00 00  | 16 Bytes |   ??   | xx Bytes     |  xx Bytes
+
+### Recv Screen
+
+Start | CMD |  ?? | Length       | Name     |  PNG FILE
+
+00    | Fx  | 01  | 00 00 00 00  | 16 Bytes |  80 P N G ...... IEND
+
+### Recv Calculator Ready
 
 ## File Formats
-
 ### Program
 * File name length - byte 0
 * File name in ASCII - byte 1-len
@@ -48,11 +57,25 @@ Recs Ready
 
 ### Applications
 
+* File name length - byte 0
+* File name in ASCII - byte 1-len
+* Unknown - hope to find an incon in the stream. Stream also contains variables
+
 ### List
+* File name length - byte 0
+* File name in ASCII - byte 1-len
+* Long Double List?
 
 ### Matrix
+* File name length - byte 0
+* File name in ASCII - byte 1-len
+* Long Double List?
 
 ### Notes
+* File name length - byte 0
+* File name in ASCII - byte 1-len
+* Program in ASCII byte len - until?
+* Footer - unknown
 
 ### Real Vars
 
