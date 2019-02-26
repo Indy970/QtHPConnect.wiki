@@ -1,175 +1,341 @@
-=Welcome to the QtHPConnect wiki!=
-QtHPConnect is a linux interface to the HP Prime G2 calculator.
+= Welcome to the QtHPConnect wiki! =
 
-= Status =
+QtHPConnect is a Linux interface to the HP Prime G2 calculator.
+
+== Status ==
+
 1. Basic GUI in place
-2. USB comms to calculator in place
+
+2. USB communications to calculator in place
+
 3. Reverse Engineering HP interface in progress
 
-=Objective=
+
+== Objective ==
+
+
 
 The objective of this program is to create a linux based interface to the HP Prime to enable the management of custom Programs.
 
-= USB Interface =
-== Libusb ==
 
-The interface uses libusb 1.0. Communications  are synchronous for now but the aim is to move to async access.
+== USB Interface ==
 
-== HP communication stack ==
+=== Libusb ===
+
+
+
+The interface uses libusb 1.0. Communications are synchronous for now but the aim is to move to async access.
+
+
+=== HP communication stack ===
+
+
 
 This is being reverse engineered. At the moment the focus us on reading from the calculator.
 
+
 Message format:
 
-=== File read: ===
 
-Start |  CMD | ?? |    Length   |   CRC  |   ?? |   ??
+==== File read: ====
 
-00    |  F7  | 01 | 00 00 00 00 |  00 00 |  00  | 00 00
+
+
+
+{| style="border-spacing:0;width:17.013cm;"
+|-
+| style="border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''Byte'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''0'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''1'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''2'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''4'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''5'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''6'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''7'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''8'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''9'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''10'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''11'''
+| align=center style="background-color:transparent;border:0.05pt solid #000000;padding:0.097cm;" | '''12'''
+|-
+| style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Example
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | ''00''
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | F7
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 01
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.097cm;" | 
+|-
+| style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Description
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Start
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Cmd
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Item
+| colspan="4"  align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Length
+| colspan="2"  align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | CRC
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.097cm;" | 
+|-
+| style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Additional
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.097cm;" | 
+|-
+|}
+
+
+
 
 Subsequent chunks
 
-Chunk Number   data
-      01       ....
 
-{| class="wikitable"
-|  valign="top" | <strong>Byte</strong>
-|  valign="top" | <strong>0</strong>
-|  valign="top" | <strong>1</strong>
-|  valign="top" | <strong>2</strong>
-|  valign="top" | <strong>3</strong>
-|  valign="top" | <strong>4</strong>
-|  valign="top" | <strong>5</strong>
-|  valign="top" | <strong>6</strong>
-|  valign="top" | <strong>7</strong>
-|  valign="top" | <strong>8</strong>
-|  valign="top" | <strong>9</strong>
-|  valign="top" | <strong>10</strong>
-|  valign="top" | <strong>11</strong>
-|  valign="top" | <strong>12</strong>
-|  valign="top" | <strong>13</strong>
-|  valign="top" | <strong>14</strong>
-|  valign="top" | <strong>15</strong>
-|  valign="top" | <strong>16</strong>
-|  valign="top" | <strong>17</strong>
-|  valign="top" | <strong>18</strong>
-|  valign="top" | <strong>19</strong>
-|  valign="top" | <strong>20</strong>
-|- 
-|  valign="top" | <em>Example</em>
-|  valign="top" | <em>0C</em>
-|  valign="top" | <em>00</em>
-|  valign="top" | <em>00</em>
-|  valign="top" | <em>00</em>
-|  valign="top" | <em>00</em>
-|  valign="top" | <em>00</em>
-|  valign="top" | <em>00</em>
-|  valign="top" | <em>00</em>
-|  valign="top" | <em>00</em>
-|  valign="top" | <em>00</em>
-|  valign="top" | <em>00</em>
-|  valign="top" | <em>00</em>
-|  valign="top" | <em>00</em>
-|  valign="top" | <em>00</em>
-|  valign="top" | <em>00</em>
-|  valign="top" | <em>00</em>
-|  valign="top" | <em>08</em>
-|  valign="top" | <em>00</em>
-|  valign="top" | <em>00</em>
-|  valign="top" | <em>00</em>
-|  valign="top" | <em>…</em>
-|- 
-|  valign="top" | <em>Description</em>
-|  valign="top" | Type
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | Name flag
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  colspan="4" valign="top" | Size
-|  valign="top" | Data
-|- 
-|  valign="top" | <em>Additional</em>
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | Unnamed
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  valign="top" | 
-|  colspan="2" valign="top" | 64K current fw limit
-|  colspan="2" valign="top" | 
-|  valign="top" | 
+
+{| style="border-spacing:0;width:17.013cm;"
+|-
+| style="border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''Byte'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''0'''
+| align=center style="background-color:transparent;border:0.05pt solid #000000;padding:0.097cm;" | '''1-1023'''
+|-
+| style="border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Example
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | ''01''
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.097cm;" | ......
+|-
+| style="border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Description
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Chunk
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.097cm;" | Data
+|-
 |}
-=== Recv Info ===
 
-Start | CMD | Items |  ??    |    | Name (UTF-16) | App Version | OS Number (UTF-8) | Serial Number (UTF-8)
 
-00    | FA  | 01  | 00 00 00 | 6c |64 Bytes       | 12 bytes ?? | 16 Bytes          |  16 Bytes
 
-=== Recv Screen ===
 
-Start | CMD |  ?? | Length       | Name     |  PNG FILE
 
-00    | Fx  | 01  | 00 00 00 00  | 16 Bytes |  80 P N G ...... IEND
 
-=== Recv Calculator Ready ===
+==== Recv Info ====
+
+
+
+
+{| style="border-spacing:0;width:17.41cm;"
+|-
+| style="border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''Byte'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''0'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''1'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''2'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''4'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''5'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''6'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''7'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''64 bytes'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''12 Bytes'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''16 Bytes'''
+| align=center style="background-color:transparent;border:0.05pt solid #000000;padding:0.097cm;" | '''16 Bytes'''
+|-
+| style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Example
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | ''00''
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | FA
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 01
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 00
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 00
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 00
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 6c
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.097cm;" | 
+|-
+| style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Description
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Start
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Cmd
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Item
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 6c
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Name (UTF-16LE) 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | App Version 
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | OS Number (UTF-8) |
+| align=center style="background-color:#e0ffff;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.097cm;" | Serial Number (UTF-8)
+|-
+|}
+
+
+
+
+==== Recv Screen ====
+
+
+
+
+{| style="border-spacing:0;width:17.013cm;"
+|-
+| style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''Byte'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''0'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''1'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''2'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''4'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''5'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''6'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''7'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''8'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''9'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''10'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''11'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''12'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''13'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''14'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''15'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''9'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''10'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | '''11'''
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:0.05pt solid #000000;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border:0.05pt solid #000000;padding:0.097cm;" | 
+|-
+| style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Example
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | ''00''
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | FC
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 01
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 00
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 00
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 00
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 00
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 80
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | P
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | N
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | G
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | ...
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | I
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | E
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | N
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.097cm;" | D
+|-
+| style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Description
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Start
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Cmd
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | Item
+| colspan="4"  style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+
+Length
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | CRC
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | CRC
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:none;padding:0.097cm;" | 
+| align=center style="background-color:transparent;border-top:none;border-bottom:0.05pt solid #000000;border-left:0.05pt solid #000000;border-right:0.05pt solid #000000;padding:0.097cm;" | 
+|-
+|}
+
+
+
+
+==== Recv Calculator Ready ====
+
+
 
 == File Formats ==
+
 === Program ===
-* File name length - byte 0
-* File name in ASCII - byte 1-len
-* Program in ASCII byte len - end
+
+<nowiki>* File name length - byte 0</nowiki>
+
+<nowiki>* File name in ASCII - byte 1-len</nowiki>
+
+<nowiki>* Program in ASCII byte len - end</nowiki>
+
 
 === Applications ===
 
-* File name length - byte 0
-* File name in ASCII - byte 1-len
-* Unknown - hope to find an incon in the stream. Stream also contains variables
+<nowiki>* File name length - byte 0</nowiki>
+
+<nowiki>* File name in ASCII - byte 1-len</nowiki>
+
+<nowiki>* Unknown - hope to find an incon in the stream. Stream also contains variables</nowiki>
+
 
 === List ===
-* File name length - byte 0
-* File name in ASCII - byte 1-len
-* Long Double List?
+
+<nowiki>* File name length - byte 0</nowiki>
+
+<nowiki>* File name in ASCII - byte 1-len</nowiki>
+
+<nowiki>* Long Double List?</nowiki>
+
 
 === Matrix ===
-* File name length - byte 0
-* File name in ASCII - byte 1-len
-* Long Double List?
+
+<nowiki>* File name length - byte 0</nowiki>
+
+<nowiki>* File name in ASCII - byte 1-len</nowiki>
+
+<nowiki>* Long Double List?</nowiki>
+
 
 === Notes ===
-* File name length - byte 0
-* File name in ASCII - byte 1-len
-* Program in ASCII byte len - until?
-* Footer - unknown
+
+<nowiki>* File name length - byte 0</nowiki>
+
+<nowiki>* File name in ASCII - byte 1-len</nowiki>
+
+<nowiki>* Program in ASCII byte len - until?</nowiki>
+
+<nowiki>* Footer - unknown</nowiki>
+
 
 === Real Vars ===
 
+
+
 === Complex Vars ===
+
+
 
 === HP Settings ===
 
+
+
 === CAS Settings ===
 
-References:
 
-https://tiplanet.org/hpwiki/index.php?title=HP_Prime/File_Format
+
+<div style="margin-left:0cm;margin-right:0cm;">'''References:'''</div>
+
+
+<div style="margin-left:0cm;margin-right:0cm;">https://tiplanet.org/hpwiki/index.php?title=HP_Prime/File_Format</div>
