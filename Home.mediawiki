@@ -1,27 +1,28 @@
-==Welcome to the QtHPConnect wiki!==
+=Welcome to the QtHPConnect wiki!=
 QtHPConnect is a linux interface to the HP Prime G2 calculator.
 
-== Status ==
+= Status =
 1. Basic GUI in place
 2. USB comms to calculator in place
 3. Reverse Engineering HP interface in progress
 
-==Objective==
+=Objective=
  The objective of this program is to create a linux based interface to the HP Prime to enable the management of custom Programs.
 
-# USB Interface
+= USB Interface =
 
-## Libusb 
+
+== Libusb ==
 
 The interface uses libusb 1.0. Communications  are synchronous for now but the aim is to move to async access.
 
-## HP communication stack
+== HP communication stack ==
 
 This is being reverse engineered. At the moment the focus us on reading from the calculator.
 
 Message format:
 
-### File read:
+=== File read: ===
 
 Start |  CMD | ?? |    Length   |   CRC  |   ?? |   ??
 
@@ -120,19 +121,19 @@ Chunk Number   data
 |  colspan="2" valign="top" | 
 |  valign="top" | 
 |}
-### Recv Info
+=== Recv Info ===
 
 Start | CMD | Items |  ??    |    | Name (UTF-16) | App Version | OS Number (UTF-8) | Serial Number (UTF-8)
 
 00    | FA  | 01  | 00 00 00 | 6c |64 Bytes       | 12 bytes ?? | 16 Bytes          |  16 Bytes
 
-### Recv Screen
+=== Recv Screen ===
 
 Start | CMD |  ?? | Length       | Name     |  PNG FILE
 
 00    | Fx  | 01  | 00 00 00 00  | 16 Bytes |  80 P N G ...... IEND
 
-### Recv Calculator Ready
+=== Recv Calculator Ready ===
 
 ## File Formats
 ### Program
