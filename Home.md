@@ -35,7 +35,6 @@ Subsequent chunks
 Chunk Number   data
       01       ....
 
-`
 {| class="wikitable"
 |  valign="top" | <strong>Byte</strong>
 |  valign="top" | <strong>0</strong>
@@ -124,7 +123,6 @@ Chunk Number   data
 |  colspan="2" valign="top" | 
 |  valign="top" | 
 |}
-'
 ### Recv Info
 
 Start | CMD | Items |  ??    |    | Name (UTF-16) | App Version | OS Number (UTF-8) | Serial Number (UTF-8)
