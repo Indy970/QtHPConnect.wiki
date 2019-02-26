@@ -7,11 +7,10 @@ QtHPConnect is a linux interface to the HP Prime G2 calculator.
 3. Reverse Engineering HP interface in progress
 
 =Objective=
- The objective of this program is to create a linux based interface to the HP Prime to enable the management of custom Programs.
+
+The objective of this program is to create a linux based interface to the HP Prime to enable the management of custom Programs.
 
 = USB Interface =
-
-
 == Libusb ==
 
 The interface uses libusb 1.0. Communications  are synchronous for now but the aim is to move to async access.
@@ -135,42 +134,42 @@ Start | CMD |  ?? | Length       | Name     |  PNG FILE
 
 === Recv Calculator Ready ===
 
-## File Formats
-### Program
+== File Formats ==
+=== Program ===
 * File name length - byte 0
 * File name in ASCII - byte 1-len
 * Program in ASCII byte len - end
 
-### Applications
+=== Applications ===
 
 * File name length - byte 0
 * File name in ASCII - byte 1-len
 * Unknown - hope to find an incon in the stream. Stream also contains variables
 
-### List
+=== List ===
 * File name length - byte 0
 * File name in ASCII - byte 1-len
 * Long Double List?
 
-### Matrix
+=== Matrix ===
 * File name length - byte 0
 * File name in ASCII - byte 1-len
 * Long Double List?
 
-### Notes
+=== Notes ===
 * File name length - byte 0
 * File name in ASCII - byte 1-len
 * Program in ASCII byte len - until?
 * Footer - unknown
 
-### Real Vars
+=== Real Vars ===
 
-### Complex Vars
+=== Complex Vars ===
 
-### HP Settings
+=== HP Settings ===
 
-### CAS Settings
+=== CAS Settings ===
 
-Ref:
+References:
 
 https://tiplanet.org/hpwiki/index.php?title=HP_Prime/File_Format
